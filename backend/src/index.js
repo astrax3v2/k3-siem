@@ -91,8 +91,7 @@ app.use('/api',        apiRouter);
 
 if (isProd) {
   app.use(express.static(path.join(__dirname,'../../frontend/build')));
-  // Express 5 (path-to-regexp v8) requires a named wildcard instead of a bare '*'.
-  app.get('/*splat', (_,res) => res.sendFile(path.join(__dirname,'../../frontend/build/index.html')));
+  app.get('/{*splat}', (_,res) => res.sendFile(path.join(__dirname,'../../frontend/build/index.html')));
 }
 
 const server = http.createServer(app);

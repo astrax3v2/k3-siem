@@ -1216,24 +1216,28 @@ the SOAR execution result rather than silently pretending to succeed.
 
 | Layer | Technology | Version |
 |-------|-----------|---------|
-| 🔧 **Backend** | Node.js + Express | 22 / 5.2 |
-| 🎨 **Frontend** | React + React Router | 19.2 / 7.18 |
-| 📊 **Charts** | Recharts | 3.10 |
-| 🔌 **Real-time** | WebSocket (ws) | 8.21 |
-| 🐘 **Database** | PostgreSQL (prod) / SQLite (dev) — relational data | 16 / built-in |
-| 📈 **Log Store** | ClickHouse — events, audit_log, process_nodes | 24 |
-| 🐍 **Agent** | Python + requests + psutil + pyyaml | 3.12 |
-| 🔬 **OSINT/Analyzer Service** | Go + bbolt (disk cache) + Cobra (CLI) | 1.26 |
+| 🔧 **Backend** | Node.js + Express | 24 / 5.3 |
+| 🎨 **Frontend** | React + React Router | 19.3 / 7.18 |
+| 📊 **Charts** | Recharts | 3.11 |
+| 🔌 **Real-time** | WebSocket (ws) | 8.23 |
+| 🐘 **Database** | PostgreSQL (prod) / SQLite (dev) — relational data | 18 / built-in |
+| 📈 **Log Store** | ClickHouse — events, audit_log, process_nodes | 26.3 |
+| 🐍 **Agent (Python)** | Python + requests + psutil + pyyaml | 3.14 |
+| ⚙️ **Agent (Native)** | C++17 + CMake + libcurl + nlohmann/json (Windows Event Log/WUA, journald, macOS unified log) | C++17 / CMake ≥ 3.16 |
 | 🐳 **Deployment** | Docker + Docker Compose (multi-stage, non-root, healthcheck) | — |
-| 🔐 **Auth** | JWT + bcryptjs | 12h tokens |
-| 🛡️ **Security Middleware** | helmet, express-rate-limit, cors, express-validator | 8.3 / 8.6 / 2.8 / 7.2 |
-| 🔑 **Remote Agent Deploy** | ssh2 (SSH-based install) | 1.16 |
+| 🔐 **Auth** | JWT + bcrypt | 12h tokens |
+| 🛡️ **Security Middleware** | helmet, express-rate-limit, cors, express-validator | 9.0 / 8.7 / 2.8 / 7.3 |
+| 🔑 **Remote Agent Deploy** | ssh2 (SSH-based install) | 1.17 |
+| 🗜️ **HTTP Utilities** | compression, morgan (request logging) | 1.8 / 1.12 |
+| ✉️ **Email Alerts** | Nodemailer (SMTP) | 10.6 |
+| 🔌 **Integrations & Threat Intel** | Slack, Teams, Jira, ServiceNow, MISP, OTX, AbuseIPDB, VirusTotal, Shodan, CrowdStrike, Palo Alto | — |
 | ⏱️ **Scheduling** | node-cron (retention purge) | 4.6 |
 | 🛡️ **CVE Scanning** | NVD CVE REST API (`services.nvd.nist.gov`) | REST 2.0 |
 | 🧬 **Log Normalization** | Custom OCSF schema mapper | OCSF 1.3.0 |
-| 🧪 **Testing** | Jest + Supertest | 29.7 / 7.0 |
-| 📡 **HTTP Client** | Axios | 1.9 |
-| 📅 **Date Utils** | date-fns | 4.1 |
+| 🧪 **Testing** | Jest + Supertest | 30.5 / 7.3 |
+| 📡 **HTTP Client** | Axios | 1.22 |
+| 📅 **Date Utils** | date-fns | 4.4 |
+| 🏗️ **CI/CD** | GitHub Actions — native agent builds (Windows/Linux/macOS) | — |
 
 ---
 

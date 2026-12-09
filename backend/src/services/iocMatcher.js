@@ -2,7 +2,6 @@
 // Matches ingested events against the iocs table — previously IOC `hits` never incremented
 // and no alert was ever generated from a match; IOCs were purely a CRUD list with no
 // connection to the event pipeline.
-const net = require('node:net');
 const { randomUUID: uuidv4 } = require('crypto');
 const { db, sqlNow } = require('../models/db');
 

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- **Tech stack upgrade** - Node 22 -> 24, Express 4 -> 5, React 18 -> 19, React Router 6 -> 7,
+  Recharts 2 -> 3, Jest 29 -> 30, helmet 8 -> 9, express-rate-limit 7 -> 8, node-cron 3 -> 4,
+  nodemailer 9 -> 10, dotenv 16 -> 18, bcryptjs 2 -> 3, Python agent image 3.12 -> 3.14,
+  ClickHouse 24 -> 26.3, PostgreSQL 16 -> 18. The `uuid` package was dropped in favour of Node's
+  built-in `crypto.randomUUID()`, and the SPA fallback route was updated for Express 5 syntax.
+  **PostgreSQL 18 note:** the data volume now mounts at `/var/lib/postgresql` and a major-version
+  jump needs a dump/restore of any existing `postgres_data` volume (`pg_dump` from 16, restore into 18).
+
 ### Added
 - **🕸️ Link Analysis** — a Maltego-style entity-relationship graph for case investigation,
   built purely from data the incident report endpoint already assembles (no new backend route):

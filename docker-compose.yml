@@ -1,12 +1,12 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: k3_siem
       POSTGRES_USER: k3
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
       - ./backups:/backups
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U k3 -d k3_siem"]
@@ -16,7 +16,7 @@ services:
     restart: unless-stopped
 
   clickhouse:
-    image: clickhouse/clickhouse-server:24-alpine
+    image: clickhouse/clickhouse-server:26.3-alpine
     environment:
       CLICKHOUSE_DB: k3_siem
       CLICKHOUSE_USER: k3
